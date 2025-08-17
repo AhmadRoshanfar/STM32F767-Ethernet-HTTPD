@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 - STM32 LWIP Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --bg-accent: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --accent: #ff8c42;
+            --surface: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 30px rgba(255, 107, 53, 0.3);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(247, 147, 30, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 140, 66, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        @keyframes glitch {
+
+            0%,
+            100% {
+                transform: translateX(0);
+                text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+            }
+
+            20% {
+                transform: translateX(-2px);
+                text-shadow: -2px 0 #ff6b35, 2px 0 #f7931e, 0 0 30px rgba(255, 107, 53, 0.5);
+            }
+
+            40% {
+                transform: translateX(2px);
+                text-shadow: 2px 0 #ff6b35, -2px 0 #f7931e, 0 0 30px rgba(255, 107, 53, 0.5);
+            }
+
+            60% {
+                transform: translateX(-2px);
+                text-shadow: -2px 0 #ff6b35, 2px 0 #f7931e, 0 0 30px rgba(255, 107, 53, 0.5);
+            }
+
+            80% {
+                transform: translateX(2px);
+                text-shadow: 2px 0 #ff6b35, -2px 0 #f7931e, 0 0 30px rgba(255, 107, 53, 0.5);
+            }
+        }
+
+        @keyframes fade-in {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .error-code {
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            line-height: 1;
+            animation: glitch 3s ease-in-out infinite;
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 20px 0;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+            animation: fade-in 1s ease-out 0.5s both;
+        }
+
+        .error-message {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin: 24px 0 40px;
+            line-height: 1.6;
+            animation: fade-in 1s ease-out 1s both;
+        }
+
+        .card {
+            padding: 40px 36px;
+            background: linear-gradient(135deg, var(--bg-accent) 0%, rgba(26, 26, 26, 0.8) 100%);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: fade-in 1s ease-out 0.2s both;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fade-in 1s ease-out 1.5s both;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0px) scale(0.98);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+            animation: fade-in 1s ease-out 0.8s both;
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: clamp(4rem, 20vw, 8rem);
+            }
+
+            .error-title {
+                font-size: 2rem;
+            }
+
+            .error-message {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 32px 24px;
+            }
+        }
+
+        /* Ambient background animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 70%),
+                radial-gradient(circle at 90% 80%, rgba(247, 147, 30, 0.1) 0%, transparent 70%);
+            animation: pulse 20s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="icon">⚠️</div>
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Page Not Found</h2>
+            <p class="error-message">
+                The page you're looking for seems to have disconnected from the STM32 LWIP Server.
+                It might have been moved, deleted, or the URL might be incorrect.
+            </p>
+            <a href="/" class="button">← Back to Timer Server</a>
+        </div>
+    </div>
+</body>
+
+</html>

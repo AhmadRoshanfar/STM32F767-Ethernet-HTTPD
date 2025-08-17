@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STM32 Timer Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --bg-accent: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --accent: #ff8c42;
+            --surface: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 30px rgba(255, 107, 53, 0.3);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(247, 147, 30, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 140, 66, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                box-shadow: var(--shadow), var(--glow);
+            }
+
+            50% {
+                box-shadow: var(--shadow), 0 0 50px rgba(255, 107, 53, 0.5);
+            }
+        }
+
+        @keyframes slide-in-left {
+            0% {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slide-in-right {
+            0% {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes number-pop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .board-img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            animation: slide-in-left 0.8s ease-out;
+            border: 2px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .board-img:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: var(--shadow), var(--glow);
+        }
+
+        .card {
+            padding: 40px 36px;
+            background: linear-gradient(135deg, var(--bg-accent) 0%, rgba(26, 26, 26, 0.8) 100%);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slide-in-right 0.8s ease-out;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .val {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 32px;
+            animation: number-pop 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 140, 66, 0.3);
+        }
+
+        .led-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 16px 20px;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .led-status:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 107, 53, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .led-status::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .led-status:hover::before {
+            opacity: 1;
+        }
+
+        .led-status input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .led-status input[type="checkbox"]:hover {
+            transform: scale(1.1);
+        }
+
+        .button {
+            display: inline-block;
+            width: 100%;
+            padding: 16px 0;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0px) scale(0.98);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .board-img {
+                max-width: 280px;
+                animation: slide-in-right 0.8s ease-out;
+            }
+
+            .card {
+                animation: slide-in-left 0.8s ease-out;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .val {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Ambient background animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 70%),
+                radial-gradient(circle at 90% 80%, rgba(247, 147, 30, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="board.avif" alt="STM32 Board" class="board-img">
+
+        <div class="card">
+            <h1>STM32F767 LWIP SSI/CGI</h1>
+
+            <h2>Current Time</h2>
+            <div class="val"><!--#TIME--></div>
+
+            <h2>LED Control</h2>
+            <form method="get" action="/leds.cgi">
+                <div class="led-status">
+                    <span>Red LED</span>
+                    <input type="checkbox" name="led" value="1">
+                </div>
+                <div class="led-status">
+                    <span>Blue LED</span>
+                    <input type="checkbox" name="led" value="2">
+                </div>
+                <input class="button" type="submit" value="Update LEDs">
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
