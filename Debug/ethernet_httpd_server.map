@@ -24334,7 +24334,7 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
 .iplt           0x08014760        0x0
  .iplt          0x08014760        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.rodata         0x08014760     0xfdf4
+.rodata         0x08014760    0x12400
                 0x08014760                        . = ALIGN (0x4)
  *(.rodata)
  .rodata        0x08014760       0x31 ./Core/Src/app.o
@@ -24382,146 +24382,152 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
  .rodata.memp_RX_POOL
                 0x0801786c        0xc ./LWIP/Target/ethernetif.o
                 0x0801786c                memp_RX_POOL
+ .rodata.data__DS_Store
+                0x08017878     0x1873 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+ *fill*         0x080190eb        0x1 
  .rodata.data_index_shtml
-                0x08017878     0x2817 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
- *fill*         0x0801a08f        0x1 
+                0x080190ec     0x359b ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+ *fill*         0x0801c687        0x1 
  .rodata.data_404_html
-                0x0801a090     0x1e93 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
- *fill*         0x0801bf23        0x1 
+                0x0801c688     0x1e93 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+ *fill*         0x0801e51b        0x1 
  .rodata.data_board_avif
-                0x0801bf24     0x83e7 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
- *fill*         0x0802430b        0x1 
+                0x0801e51c     0x83e7 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+ *fill*         0x08026903        0x1 
+ .rodata.file__DS_Store
+                0x08026904       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+                0x08026904                file__DS_Store
  .rodata.file_index_shtml
-                0x0802430c       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
-                0x0802430c                file_index_shtml
+                0x08026918       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+                0x08026918                file_index_shtml
  .rodata.file_404_html
-                0x08024320       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
-                0x08024320                file_404_html
+                0x0802692c       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+                0x0802692c                file_404_html
  .rodata.file_board_avif
-                0x08024334       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
-                0x08024334                file_board_avif
+                0x08026940       0x14 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+                0x08026940                file_board_avif
  .rodata.httpd_default_filenames
-                0x08024348       0x28 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
+                0x08026954       0x28 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
  .rodata.http_ssi_tag_desc
-                0x08024370       0x10 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
-                0x08024370                http_ssi_tag_desc
+                0x0802697c       0x10 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
+                0x0802697c                http_ssi_tag_desc
  .rodata.memp_UDP_PCB
-                0x08024380        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x08024380                memp_UDP_PCB
+                0x0802698c        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x0802698c                memp_UDP_PCB
  .rodata.memp_TCP_PCB
-                0x0802438c        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x0802438c                memp_TCP_PCB
+                0x08026998        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x08026998                memp_TCP_PCB
  .rodata.memp_TCP_PCB_LISTEN
-                0x08024398        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x08024398                memp_TCP_PCB_LISTEN
+                0x080269a4        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269a4                memp_TCP_PCB_LISTEN
  .rodata.memp_TCP_SEG
-                0x080243a4        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243a4                memp_TCP_SEG
+                0x080269b0        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269b0                memp_TCP_SEG
  .rodata.memp_REASSDATA
-                0x080243b0        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243b0                memp_REASSDATA
+                0x080269bc        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269bc                memp_REASSDATA
  .rodata.memp_FRAG_PBUF
-                0x080243bc        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243bc                memp_FRAG_PBUF
+                0x080269c8        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269c8                memp_FRAG_PBUF
  .rodata.memp_SYS_TIMEOUT
-                0x080243c8        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243c8                memp_SYS_TIMEOUT
+                0x080269d4        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269d4                memp_SYS_TIMEOUT
  .rodata.memp_PBUF
-                0x080243d4        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243d4                memp_PBUF
+                0x080269e0        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269e0                memp_PBUF
  .rodata.memp_PBUF_POOL
-                0x080243e0        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243e0                memp_PBUF_POOL
+                0x080269ec        0xc ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269ec                memp_PBUF_POOL
  .rodata.memp_pools
-                0x080243ec       0x24 ./Middlewares/Third_Party/LwIP/src/core/memp.o
-                0x080243ec                memp_pools
+                0x080269f8       0x24 ./Middlewares/Third_Party/LwIP/src/core/memp.o
+                0x080269f8                memp_pools
  .rodata.tcp_backoff
-                0x08024410        0xd ./Middlewares/Third_Party/LwIP/src/core/tcp.o
- *fill*         0x0802441d        0x3 
+                0x08026a1c        0xd ./Middlewares/Third_Party/LwIP/src/core/tcp.o
+ *fill*         0x08026a29        0x3 
  .rodata.tcp_persist_backoff
-                0x08024420        0x7 ./Middlewares/Third_Party/LwIP/src/core/tcp.o
- *fill*         0x08024427        0x1 
+                0x08026a2c        0x7 ./Middlewares/Third_Party/LwIP/src/core/tcp.o
+ *fill*         0x08026a33        0x1 
  .rodata.tcp_pcb_lists
-                0x08024428       0x10 ./Middlewares/Third_Party/LwIP/src/core/tcp.o
-                0x08024428                tcp_pcb_lists
+                0x08026a34       0x10 ./Middlewares/Third_Party/LwIP/src/core/tcp.o
+                0x08026a34                tcp_pcb_lists
  .rodata.lwip_cyclic_timers
-                0x08024438       0x28 ./Middlewares/Third_Party/LwIP/src/core/timeouts.o
-                0x08024438                lwip_cyclic_timers
+                0x08026a44       0x28 ./Middlewares/Third_Party/LwIP/src/core/timeouts.o
+                0x08026a44                lwip_cyclic_timers
  .rodata.ip_addr_any
-                0x08024460        0x4 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
-                0x08024460                ip_addr_any
+                0x08026a6c        0x4 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
+                0x08026a6c                ip_addr_any
  .rodata.ip_addr_broadcast
-                0x08024464        0x4 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
-                0x08024464                ip_addr_broadcast
+                0x08026a70        0x4 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
+                0x08026a70                ip_addr_broadcast
  .rodata.ethbroadcast
-                0x08024468        0x6 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
-                0x08024468                ethbroadcast
- *fill*         0x0802446e        0x2 
+                0x08026a74        0x6 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
+                0x08026a74                ethbroadcast
+ *fill*         0x08026a7a        0x2 
  .rodata.ethzero
-                0x08024470        0x6 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
-                0x08024470                ethzero
+                0x08026a7c        0x6 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
+                0x08026a7c                ethzero
  .rodata.srand.str1.1
-                0x08024476       0xde /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-rand.o)
+                0x08026a82       0xde /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-rand.o)
                                  0x6f (size before relaxing)
  .rodata.__assert_func.str1.1
-                0x08024554       0x3d /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-assert.o)
+                0x08026b60       0x3d /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-assert.o)
  .rodata._svfprintf_r.str1.1
-                0x08024554       0x11 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                0x08026b60       0x11 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
  .rodata._vfprintf_r.str1.1
-                0x08024554       0x11 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf.o)
+                0x08026b60       0x11 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf.o)
  .rodata._printf_i.str1.1
-                0x08024554       0x22 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x08024594                        . = ALIGN (0x4)
+                0x08026b60       0x22 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x08026ba0                        . = ALIGN (0x4)
 
-.ARM.extab      0x08024554        0x0
-                0x08024554                        . = ALIGN (0x4)
+.ARM.extab      0x08026b60        0x0
+                0x08026b60                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08024554                        . = ALIGN (0x4)
+                0x08026b60                        . = ALIGN (0x4)
 
-.ARM            0x08024554        0x8
-                0x08024554                        . = ALIGN (0x4)
-                0x08024554                        __exidx_start = .
+.ARM            0x08026b60        0x8
+                0x08026b60                        . = ALIGN (0x4)
+                0x08026b60                        __exidx_start = .
  *(.ARM.exidx*)
- .ARM.exidx     0x08024554        0x8 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
- .ARM.exidx     0x0802455c        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strlen.o)
+ .ARM.exidx     0x08026b60        0x8 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
+ .ARM.exidx     0x08026b68        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strlen.o)
                                   0x8 (size before relaxing)
- .ARM.exidx     0x0802455c        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .ARM.exidx     0x08026b68        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
                                   0x8 (size before relaxing)
- .ARM.exidx     0x0802455c        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.exidx     0x08026b68        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
                                   0x8 (size before relaxing)
-                0x0802455c                        __exidx_end = .
-                0x0802455c                        . = ALIGN (0x4)
+                0x08026b68                        __exidx_end = .
+                0x08026b68                        . = ALIGN (0x4)
 
-.preinit_array  0x0802455c        0x0
-                0x0802455c                        . = ALIGN (0x4)
-                0x0802455c                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08026b68        0x0
+                0x08026b68                        . = ALIGN (0x4)
+                0x08026b68                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0802455c                        PROVIDE (__preinit_array_end = .)
-                0x0802455c                        . = ALIGN (0x4)
+                0x08026b68                        PROVIDE (__preinit_array_end = .)
+                0x08026b68                        . = ALIGN (0x4)
 
-.init_array     0x0802455c        0x4
-                0x0802455c                        . = ALIGN (0x4)
-                0x0802455c                        PROVIDE (__init_array_start = .)
+.init_array     0x08026b68        0x4
+                0x08026b68                        . = ALIGN (0x4)
+                0x08026b68                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x0802455c        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
-                0x08024560                        PROVIDE (__init_array_end = .)
-                0x08024560                        . = ALIGN (0x4)
+ .init_array    0x08026b68        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x08026b6c                        PROVIDE (__init_array_end = .)
+                0x08026b6c                        . = ALIGN (0x4)
 
-.fini_array     0x08024560        0x4
-                0x08024560                        . = ALIGN (0x4)
+.fini_array     0x08026b6c        0x4
+                0x08026b6c                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08024560        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .fini_array    0x08026b6c        0x4 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08024564                        . = ALIGN (0x4)
-                0x08024564                        _sidata = LOADADDR (.data)
+                0x08026b70                        . = ALIGN (0x4)
+                0x08026b70                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08024564        0x0
- .rel.iplt      0x08024564        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
+.rel.dyn        0x08026b70        0x0
+ .rel.iplt      0x08026b70        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.data           0x20000000       0x94 load address 0x08024564
+.data           0x20000000       0x94 load address 0x08026b70
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -24567,23 +24573,23 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
                 0x20000094                        . = ALIGN (0x4)
                 0x20000094                        _edata = .
 
-.igot.plt       0x20000094        0x0 load address 0x080245f8
+.igot.plt       0x20000094        0x0 load address 0x08026c04
  .igot.plt      0x20000094        0x0 /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/crtbegin.o
 
 .RxDecripSection
-                0x20000094       0xa0 load address 0x080245f8
+                0x20000094       0xa0 load address 0x08026c04
  .RxDecripSection
                 0x20000094       0xa0 ./LWIP/Target/ethernetif.o
                 0x20000094                DMARxDscrTab
 
 .TxDecripSection
-                0x20000134       0xa0 load address 0x08024698
+                0x20000134       0xa0 load address 0x08026ca4
  .TxDecripSection
                 0x20000134       0xa0 ./LWIP/Target/ethernetif.o
                 0x20000134                DMATxDscrTab
                 0x200001d4                        . = ALIGN (0x4)
 
-.bss            0x200001d4     0x8210 load address 0x08024738
+.bss            0x200001d4     0x8210 load address 0x08026d44
                 0x200001d4                        _sbss = .
                 0x200001d4                        __bss_start__ = _sbss
  *(.bss)
@@ -24816,7 +24822,7 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
                 0x200083e4                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x200083e4      0x604 load address 0x08024738
+                0x200083e4      0x604 load address 0x08026d44
                 0x200083e8                        . = ALIGN (0x8)
  *fill*         0x200083e4        0x4 
                 [!provide]                        PROVIDE (end = .)
@@ -25021,7 +25027,7 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
 LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a
 LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.macos64_1.0.0.202411102158/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/libgcc.a
 
-.debug_info     0x00000000    0x2129c
+.debug_info     0x00000000    0x212d4
  .debug_info    0x00000000      0x462 ./Core/Src/app.o
  .debug_info    0x00000462     0x1284 ./Core/Src/main.o
  .debug_info    0x000016e6      0xc87 ./Core/Src/stm32f7xx_hal_msp.o
@@ -25041,27 +25047,27 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
  .debug_info    0x00009528     0x3b13 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_uart.o
  .debug_info    0x0000d03b      0x5d8 ./LWIP/App/lwip.o
  .debug_info    0x0000d613     0x2343 ./LWIP/Target/ethernetif.o
- .debug_info    0x0000f956      0x36b ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
- .debug_info    0x0000fcc1     0x1a52 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
- .debug_info    0x00011713      0x37b ./Middlewares/Third_Party/LwIP/src/core/def.o
- .debug_info    0x00011a8e       0xde ./Middlewares/Third_Party/LwIP/src/core/init.o
- .debug_info    0x00011b6c      0x51a ./Middlewares/Third_Party/LwIP/src/core/ip.o
- .debug_info    0x00012086      0x54c ./Middlewares/Third_Party/LwIP/src/core/mem.o
- .debug_info    0x000125d2      0x610 ./Middlewares/Third_Party/LwIP/src/core/memp.o
- .debug_info    0x00012be2      0xc5e ./Middlewares/Third_Party/LwIP/src/core/netif.o
- .debug_info    0x00013840     0x17cc ./Middlewares/Third_Party/LwIP/src/core/pbuf.o
- .debug_info    0x0001500c     0x1d9f ./Middlewares/Third_Party/LwIP/src/core/tcp.o
- .debug_info    0x00016dab     0x15b5 ./Middlewares/Third_Party/LwIP/src/core/tcp_in.o
- .debug_info    0x00018360     0x1997 ./Middlewares/Third_Party/LwIP/src/core/tcp_out.o
- .debug_info    0x00019cf7      0xcdc ./Middlewares/Third_Party/LwIP/src/core/timeouts.o
- .debug_info    0x0001a9d3      0xeee ./Middlewares/Third_Party/LwIP/src/core/udp.o
- .debug_info    0x0001b8c1     0x1aa0 ./Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.o
- .debug_info    0x0001d361      0xea2 ./Middlewares/Third_Party/LwIP/src/core/ipv4/etharp.o
- .debug_info    0x0001e203      0x93e ./Middlewares/Third_Party/LwIP/src/core/ipv4/icmp.o
- .debug_info    0x0001eb41      0xb0a ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4.o
- .debug_info    0x0001f64b      0x6ed ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
- .debug_info    0x0001fd38      0xdfe ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.o
- .debug_info    0x00020b36      0x766 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
+ .debug_info    0x0000f956      0x3a3 ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+ .debug_info    0x0000fcf9     0x1a52 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
+ .debug_info    0x0001174b      0x37b ./Middlewares/Third_Party/LwIP/src/core/def.o
+ .debug_info    0x00011ac6       0xde ./Middlewares/Third_Party/LwIP/src/core/init.o
+ .debug_info    0x00011ba4      0x51a ./Middlewares/Third_Party/LwIP/src/core/ip.o
+ .debug_info    0x000120be      0x54c ./Middlewares/Third_Party/LwIP/src/core/mem.o
+ .debug_info    0x0001260a      0x610 ./Middlewares/Third_Party/LwIP/src/core/memp.o
+ .debug_info    0x00012c1a      0xc5e ./Middlewares/Third_Party/LwIP/src/core/netif.o
+ .debug_info    0x00013878     0x17cc ./Middlewares/Third_Party/LwIP/src/core/pbuf.o
+ .debug_info    0x00015044     0x1d9f ./Middlewares/Third_Party/LwIP/src/core/tcp.o
+ .debug_info    0x00016de3     0x15b5 ./Middlewares/Third_Party/LwIP/src/core/tcp_in.o
+ .debug_info    0x00018398     0x1997 ./Middlewares/Third_Party/LwIP/src/core/tcp_out.o
+ .debug_info    0x00019d2f      0xcdc ./Middlewares/Third_Party/LwIP/src/core/timeouts.o
+ .debug_info    0x0001aa0b      0xeee ./Middlewares/Third_Party/LwIP/src/core/udp.o
+ .debug_info    0x0001b8f9     0x1aa0 ./Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.o
+ .debug_info    0x0001d399      0xea2 ./Middlewares/Third_Party/LwIP/src/core/ipv4/etharp.o
+ .debug_info    0x0001e23b      0x93e ./Middlewares/Third_Party/LwIP/src/core/ipv4/icmp.o
+ .debug_info    0x0001eb79      0xb0a ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4.o
+ .debug_info    0x0001f683      0x6ed ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
+ .debug_info    0x0001fd70      0xdfe ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.o
+ .debug_info    0x00020b6e      0x766 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
 
 .debug_abbrev   0x00000000     0x5b8c
  .debug_abbrev  0x00000000      0x213 ./Core/Src/app.o
@@ -25517,48 +25523,48 @@ LOAD /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins/com.st.stm32cube.id
  .debug_line    0x00026393     0x1273 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.o
  .debug_line    0x00027606      0xd45 ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
 
-.debug_str      0x00000000   0x10be9a
- .debug_str     0x00000000   0x10be9a ./Core/Src/app.o
+.debug_str      0x00000000   0x10beb8
+ .debug_str     0x00000000   0x10beb8 ./Core/Src/app.o
                               0xf8e9a (size before relaxing)
- .debug_str     0x0010be9a    0xfdbe5 ./Core/Src/main.o
- .debug_str     0x0010be9a    0xefe0f ./Core/Src/stm32f7xx_hal_msp.o
- .debug_str     0x0010be9a    0xef511 ./Core/Src/stm32f7xx_it.o
- .debug_str     0x0010be9a    0xf91c8 ./Core/Src/syscalls.o
- .debug_str     0x0010be9a    0xf880e ./Core/Src/sysmem.o
- .debug_str     0x0010be9a    0xef6c0 ./Core/Src/system_stm32f7xx.o
- .debug_str     0x0010be9a       0x8c ./Core/Startup/startup_stm32f767zitx.o
- .debug_str     0x0010be9a     0x5cfb ./Drivers/BSP/Components/lan8742/lan8742.o
- .debug_str     0x0010be9a    0xf0100 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal.o
- .debug_str     0x0010be9a    0xf00e2 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cortex.o
- .debug_str     0x0010be9a    0xf0efc ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_eth.o
- .debug_str     0x0010be9a    0xef77e ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_gpio.o
- .debug_str     0x0010be9a    0xef92f ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr_ex.o
- .debug_str     0x0010be9a    0xefa3b ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc.o
- .debug_str     0x0010be9a    0xef99e ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc_ex.o
- .debug_str     0x0010be9a    0xf0389 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_uart.o
- .debug_str     0x0010be9a    0xfd011 ./LWIP/App/lwip.o
- .debug_str     0x0010be9a    0xfefed ./LWIP/Target/ethernetif.o
- .debug_str     0x0010be9a    0xf8dbe ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
- .debug_str     0x0010be9a    0xfea35 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
- .debug_str     0x0010be9a    0xf862a ./Middlewares/Third_Party/LwIP/src/core/def.o
- .debug_str     0x0010be9a    0xfef1a ./Middlewares/Third_Party/LwIP/src/core/init.o
- .debug_str     0x0010be9a    0xfc52c ./Middlewares/Third_Party/LwIP/src/core/ip.o
- .debug_str     0x0010be9a    0xf9a69 ./Middlewares/Third_Party/LwIP/src/core/mem.o
- .debug_str     0x0010be9a    0xff5cb ./Middlewares/Third_Party/LwIP/src/core/memp.o
- .debug_str     0x0010be9a    0xff757 ./Middlewares/Third_Party/LwIP/src/core/netif.o
- .debug_str     0x0010be9a    0xff02d ./Middlewares/Third_Party/LwIP/src/core/pbuf.o
- .debug_str     0x0010be9a    0xfedb1 ./Middlewares/Third_Party/LwIP/src/core/tcp.o
- .debug_str     0x0010be9a    0xfebe8 ./Middlewares/Third_Party/LwIP/src/core/tcp_in.o
- .debug_str     0x0010be9a    0xfeba1 ./Middlewares/Third_Party/LwIP/src/core/tcp_out.o
- .debug_str     0x0010be9a    0xff435 ./Middlewares/Third_Party/LwIP/src/core/timeouts.o
- .debug_str     0x0010be9a    0xfd555 ./Middlewares/Third_Party/LwIP/src/core/udp.o
- .debug_str     0x0010be9a    0xfdf6f ./Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.o
- .debug_str     0x0010be9a    0xfd7f1 ./Middlewares/Third_Party/LwIP/src/core/ipv4/etharp.o
- .debug_str     0x0010be9a    0xfc9f6 ./Middlewares/Third_Party/LwIP/src/core/ipv4/icmp.o
- .debug_str     0x0010be9a    0xfeaaf ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4.o
- .debug_str     0x0010be9a    0xfb873 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
- .debug_str     0x0010be9a    0xfcde4 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.o
- .debug_str     0x0010be9a    0xfd03d ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
+ .debug_str     0x0010beb8    0xfdbe5 ./Core/Src/main.o
+ .debug_str     0x0010beb8    0xefe0f ./Core/Src/stm32f7xx_hal_msp.o
+ .debug_str     0x0010beb8    0xef511 ./Core/Src/stm32f7xx_it.o
+ .debug_str     0x0010beb8    0xf91c8 ./Core/Src/syscalls.o
+ .debug_str     0x0010beb8    0xf880e ./Core/Src/sysmem.o
+ .debug_str     0x0010beb8    0xef6c0 ./Core/Src/system_stm32f7xx.o
+ .debug_str     0x0010beb8       0x8c ./Core/Startup/startup_stm32f767zitx.o
+ .debug_str     0x0010beb8     0x5cfb ./Drivers/BSP/Components/lan8742/lan8742.o
+ .debug_str     0x0010beb8    0xf0100 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal.o
+ .debug_str     0x0010beb8    0xf00e2 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cortex.o
+ .debug_str     0x0010beb8    0xf0efc ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_eth.o
+ .debug_str     0x0010beb8    0xef77e ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_gpio.o
+ .debug_str     0x0010beb8    0xef92f ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr_ex.o
+ .debug_str     0x0010beb8    0xefa3b ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc.o
+ .debug_str     0x0010beb8    0xef99e ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc_ex.o
+ .debug_str     0x0010beb8    0xf0389 ./Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_uart.o
+ .debug_str     0x0010beb8    0xfd011 ./LWIP/App/lwip.o
+ .debug_str     0x0010beb8    0xfefed ./LWIP/Target/ethernetif.o
+ .debug_str     0x0010beb8    0xf8ddc ./Middlewares/Third_Party/LwIP/src/apps/http/fs.o
+ .debug_str     0x0010beb8    0xfea35 ./Middlewares/Third_Party/LwIP/src/apps/http/httpd.o
+ .debug_str     0x0010beb8    0xf862a ./Middlewares/Third_Party/LwIP/src/core/def.o
+ .debug_str     0x0010beb8    0xfef1a ./Middlewares/Third_Party/LwIP/src/core/init.o
+ .debug_str     0x0010beb8    0xfc52c ./Middlewares/Third_Party/LwIP/src/core/ip.o
+ .debug_str     0x0010beb8    0xf9a69 ./Middlewares/Third_Party/LwIP/src/core/mem.o
+ .debug_str     0x0010beb8    0xff5cb ./Middlewares/Third_Party/LwIP/src/core/memp.o
+ .debug_str     0x0010beb8    0xff757 ./Middlewares/Third_Party/LwIP/src/core/netif.o
+ .debug_str     0x0010beb8    0xff02d ./Middlewares/Third_Party/LwIP/src/core/pbuf.o
+ .debug_str     0x0010beb8    0xfedb1 ./Middlewares/Third_Party/LwIP/src/core/tcp.o
+ .debug_str     0x0010beb8    0xfebe8 ./Middlewares/Third_Party/LwIP/src/core/tcp_in.o
+ .debug_str     0x0010beb8    0xfeba1 ./Middlewares/Third_Party/LwIP/src/core/tcp_out.o
+ .debug_str     0x0010beb8    0xff435 ./Middlewares/Third_Party/LwIP/src/core/timeouts.o
+ .debug_str     0x0010beb8    0xfd555 ./Middlewares/Third_Party/LwIP/src/core/udp.o
+ .debug_str     0x0010beb8    0xfdf6f ./Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.o
+ .debug_str     0x0010beb8    0xfd7f1 ./Middlewares/Third_Party/LwIP/src/core/ipv4/etharp.o
+ .debug_str     0x0010beb8    0xfc9f6 ./Middlewares/Third_Party/LwIP/src/core/ipv4/icmp.o
+ .debug_str     0x0010beb8    0xfeaaf ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4.o
+ .debug_str     0x0010beb8    0xfb873 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.o
+ .debug_str     0x0010beb8    0xfcde4 ./Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.o
+ .debug_str     0x0010beb8    0xfd03d ./Middlewares/Third_Party/LwIP/src/netif/ethernet.o
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Core/Src/app.o
